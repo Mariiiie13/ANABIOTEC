@@ -306,7 +306,6 @@ function demarrer() {
   menuMatieres.append(...liensMatieres());
   new MenuDeroulant(document.getElementById("bouton-matieres"), menuMatieres);
   const navigation = [
-    ["historique", "Historique"],
   ];
   document.getElementById("menus").append(...navigation.map(([id, titre]) => creer("a", {
     classe: "menu-bouton lien-entete", texte: titre, attributs: { href: `#/${id}`, "data-lien-page": id },
