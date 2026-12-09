@@ -132,6 +132,27 @@ function construireAccueil() {
   return section;
 }
 
+function ongletsMatiere(matiere, actif, semestre) {
+  return ongletsRessources([
+    { id: "calcul", titre: "Calcul" },
+    { id: "cours", titre: "Cours" },
+    { id: "travaux-pratiques", titre: "Travaux pratiques" }
+  ], actif, "Rubriques de la matière", (id) => id === "calcul"
+    ? `#/${matiere.id}/semestre-${semestre}`
+    : `#/${id}/${matiere.id}-semestre-${semestre}`);
+}
+
+function semestresMatiere(matiere, actif, semestre) {
+  const nav = creer("nav", { classe: "onglets onglets-semestres", attributs: { "aria-label": "Semestres" } });
+  for (const numero of SEMESTRES) {
+    const href = actif === "calcul" ? `#/${matiere.id}/semestre-${numero}` : `#/${actif}/${matiere.id}-semestre-${numero}`;
+    const lien = creer("a", { texte: `Semestre ${numero}`, attributs: { href } });
+    if (numero === semestre) lien.setAttribute("aria-current", "page");
+    nav.append(lien);
+  }
+  return nav;
+}
+
 function construireMatiere(matiere, semestre) {
   const rubriques = matiere.semestres[semestre] ?? [];
   const section = creer("section", { classe: "accueil" });
@@ -146,13 +167,7 @@ function construireMatiere(matiere, semestre) {
   }
   acces.append(creer("a", { texte: "Toutes les matières", attributs: { href: "#/" } }));
   entete.append(introduction, acces);
-  const semestres = creer("nav", { classe: "onglets onglets-semestres", attributs: { "aria-label": "Semestres" } });
-  for (const numero of SEMESTRES) {
-    const lien = creer("a", { texte: `Semestre ${numero}`, attributs: { href: `#/${matiere.id}/semestre-${numero}` } });
-    if (numero === semestre) lien.setAttribute("aria-current", "page");
-    semestres.append(lien);
-  }
-  section.append(entete, semestres);
+  section.append(entete, ongletsMatiere(matiere, "calcul", semestre), semestresMatiere(matiere, "calcul", semestre));
   if (!rubriques.length) section.append(creer("p", { texte: "Aucune fiche pour ce semestre." }));
   for (const rubrique of rubriques) {
     const catalogue = creer("section", { classe: "catalogue-accueil" });
@@ -172,17 +187,22 @@ function ongletsRessources(liste, actif, libelle, route) {
   return nav;
 }
 
-function construireRessources(titre, route, matiere) {
+function construireRessources(titre, route, matiere, semestre = 1) {
   const section = creer("section", { classe: "accueil ressources" });
   section.dataset.matiere = matiere.id;
   const entete = creer("div", { classe: "entete-accueil" });
-  entete.append(creer("h1", { texte: titre }));
-  section.append(entete, ongletsRessources(MATIERES, matiere.id, "Matières", (id) => `#/${route}/${id}`));
+  const introduction = creer("div");
+  introduction.append(creer("h1", { texte: matiere.titre }));
+  introduction.append(creer("p", { texte: titre }));
+  const acces = creer("nav", { classe: "acces-accueil", attributs: { "aria-label": "Accès directs" } });
+  acces.append(creer("a", { texte: "Toutes les matières", attributs: { href: "#/" } }));
+  entete.append(introduction, acces);
+  section.append(entete, ongletsMatiere(matiere, route, semestre), semestresMatiere(matiere, route, semestre));
   return section;
 }
 
-function construireCours(matiere, theme, chapitre) {
-  const section = construireRessources("Cours", "cours", matiere);
+function construireCours(matiere, theme, chapitre, semestre = 1) {
+  const section = construireRessources("Cours", "cours", matiere, semestre);
   if (!theme) {
     section.append(creer("p", { texte: "Aucun cours pour le moment." }));
     return section;
@@ -209,8 +229,8 @@ function construireCours(matiere, theme, chapitre) {
   return section;
 }
 
-function construireTravauxPratiques(matiere) {
-  const section = construireRessources("Travaux pratiques", "travaux-pratiques", matiere);
+function construireTravauxPratiques(matiere, semestre = 1) {
+  const section = construireRessources("Travaux pratiques", "travaux-pratiques", matiere, semestre);
   section.append(creer("p", { texte: "Aucun travail pratique publié pour le moment." }));
   return section;
 }
@@ -259,6 +279,8 @@ function demarrer() {
     vues.set(`travaux-pratiques/${matiere.id}`, travaux);
     if (matiere === physique) vues.set("travaux-pratiques", travaux);
     for (const semestre of SEMESTRES) {
+      vues.set(`cours/${matiere.id}-semestre-${semestre}`, semestre === 1 ? vues.get(`cours/${matiere.id}`) : construireCours(matiere, undefined, undefined, semestre));
+      vues.set(`travaux-pratiques/${matiere.id}-semestre-${semestre}`, semestre === 1 ? travaux : construireTravauxPratiques(matiere, semestre));
       const vue = construireMatiere(matiere, semestre);
       vues.set(`${matiere.id}/semestre-${semestre}`, vue);
       if (semestre === 1) vues.set(matiere.id, vue);
@@ -284,9 +306,6 @@ function demarrer() {
   menuMatieres.append(...liensMatieres());
   new MenuDeroulant(document.getElementById("bouton-matieres"), menuMatieres);
   const navigation = [
-    ["calcul", "Calcul"],
-    ["cours", "Cours"],
-    ["travaux-pratiques", "Travaux pratiques"],
     ["historique", "Historique"],
   ];
   document.getElementById("menus").append(...navigation.map(([id, titre]) => creer("a", {
