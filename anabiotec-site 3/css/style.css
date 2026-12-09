@@ -1624,3 +1624,6 @@ body[data-matiere="biologie"] { --fond-matiere: url("../images/fonds/fonds-anabi
 body[data-matiere="microbiologie"] { --fond-matiere: url("../images/fonds/fonds-anabiotec-beige/microbiologie-beige.webp"); }
 body[data-matiere="mathematiques"] { --fond-matiere: url("../images/fonds/fonds-anabiotec-beige/mathematiques-beige.webp"); }
 body[data-matiere] .entete-accueil { background: linear-gradient(110deg, rgba(250,245,238,.92), rgba(250,245,238,.72)); }
+
+/* Accueil general : beige uni, sans illustration. */
+body:not([data-matiere]) { background: var(--fond); }
