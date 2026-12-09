@@ -1615,12 +1615,12 @@ main [hidden] {
 /* Illustrations originales, fichiers locaux et palette beige neutre. */
 body {
   min-height: 100vh;
-  --fond-matiere: url("../images/fonds/physique-chimie-beige.webp");
+  --fond-matiere: url("../images/fonds/fonds-anabiotec-beige/physique-chimie-beige.webp");
   background: linear-gradient(rgba(247,240,229,.48), rgba(247,240,229,.48)), var(--fond-matiere) center / cover no-repeat fixed, #f3ebdf;
 }
-body[data-matiere="physique-chimie"] { --fond-matiere: url("../images/fonds/physique-chimie-beige.webp"); }
-body[data-matiere="biochimie"] { --fond-matiere: url("../images/fonds/biochimie-beige.webp"); }
-body[data-matiere="biologie"] { --fond-matiere: url("../images/fonds/biologie-beige.webp"); }
-body[data-matiere="microbiologie"] { --fond-matiere: url("../images/fonds/microbiologie-beige.webp"); }
-body[data-matiere="mathematiques"] { --fond-matiere: url("../images/fonds/mathematiques-beige.webp"); }
+body[data-matiere="physique-chimie"] { --fond-matiere: url("../images/fonds/fonds-anabiotec-beige/physique-chimie-beige.webp"); }
+body[data-matiere="biochimie"] { --fond-matiere: url("../images/fonds/fonds-anabiotec-beige/biochimie-beige.webp"); }
+body[data-matiere="biologie"] { --fond-matiere: url("../images/fonds/fonds-anabiotec-beige/biologie-beige.webp"); }
+body[data-matiere="microbiologie"] { --fond-matiere: url("../images/fonds/fonds-anabiotec-beige/microbiologie-beige.webp"); }
+body[data-matiere="mathematiques"] { --fond-matiere: url("../images/fonds/fonds-anabiotec-beige/mathematiques-beige.webp"); }
 body[data-matiere] .entete-accueil { background: linear-gradient(110deg, rgba(250,245,238,.92), rgba(250,245,238,.72)); }
