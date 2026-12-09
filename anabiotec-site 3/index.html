@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3ebdf">
+  <title>BTSa ANABIOTEC</title>
+  <meta name="description" content="Erreurs de mesure, indicateurs qualité, incertitudes et préparation de solutions, chromatographie : écart-type, CV, biais, recouvrement, LD, LQ, Grubbs, Dixon, incertitudes de type A et B, composées et élargies, concentration d'une solution et son incertitude.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Doto:wght@600..800&family=IBM+Plex+Mono&family=Saira:ital,wdth,wght@0,100..125,300..700;1,100..125,300..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=fonds-v2">
+</head>
+<body>
+  <a class="evitement" href="#contenu">Aller au contenu</a>
+
+  <header class="barre">
+    <div class="menu-matieres">
+      <button class="marque" id="bouton-matieres" type="button" aria-expanded="false" aria-controls="menu-matieres">
+        BTSa ANABIOTEC
+        <svg class="chevron" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5 6 6.5 11 1.5"/></svg>
+      </button>
+      <nav class="panneau-matieres" id="menu-matieres" aria-label="Matières" hidden></nav>
+    </div>
+
+    <nav id="menus" class="menus" aria-label="Rubriques"></nav>
+
+    <div class="recherche" role="search">
+      <label class="visuellement-cache" for="recherche">Rechercher un calcul</label>
+      <svg class="loupe" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"/><path d="m13 13 5 5"/></svg>
+      <input id="recherche" type="search" placeholder="Rechercher un calcul" autocomplete="off"
+        role="combobox" aria-expanded="false" aria-controls="recherche-liste" aria-autocomplete="list">
+      <ul id="recherche-liste" class="suggestions" role="listbox" aria-label="Calculs trouvés" hidden></ul>
+    </div>
+  </header>
+
+  <main id="contenu" tabindex="-1"></main>
+
+  <footer class="pied">
+    <p>BTSa ANABIOTEC, LEGTA Le Gros Chêne, Pontivy (Morbihan). Les calculs se font dans votre navigateur : aucune donnée n'est envoyée.</p>
+    <a href="#/credits-images">Crédits des images</a>
+  </footer>
+
+  <template id="recherche-accueil-modele">
+    <div class="recherche recherche-grande" role="search">
+      <label for="recherche-accueil">Quel calcul cherchez-vous ?</label>
+      <div class="recherche-champ">
+        <svg class="loupe" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"/><path d="m13 13 5 5"/></svg>
+        <input id="recherche-accueil" type="search" placeholder="LQ, Grubbs, dilution, masse à peser…" autocomplete="off"
+          role="combobox" aria-expanded="false" aria-controls="recherche-accueil-liste" aria-autocomplete="list">
+        <ul id="recherche-accueil-liste" class="suggestions" role="listbox" aria-label="Calculs trouvés" hidden></ul>
+      </div>
+    </div>
+  </template>
+
+  <script src="js/nombre.js"></script>
+  <script src="js/texte.js"></script>
+  <script src="js/tables-critiques.js"></script>
+  <script src="js/calculs.js"></script>
+  <script src="js/chimie.js"></script>
+  <script src="js/etalonnage-solution.js"></script>
+  <script src="js/mathml.js"></script>
+  <script src="js/sources.js"></script>
+  <script src="js/suggestions.js"></script>
+  <script src="js/catalogue/erreurs.js"></script>
+  <script src="js/catalogue/qualite.js"></script>
+  <script src="js/catalogue/incertitude.js"></script>
+  <script src="js/catalogue/etalonnage-solution.js?v=fonds-v2"></script>
+  <script src="js/catalogue/preparation.js"></script>
+  <script src="js/catalogue/chromatographie.js"></script>
+  <script src="js/outils/outil.js?v=fonds-v2"></script>
+  <script src="js/outils/outil-formule.js"></script>
+  <script src="js/outils/outils-liste.js"></script>
+  <script src="js/outils/graphique.js"></script>
+  <script src="js/outils/outil-etalonnage.js"></script>
+  <script src="js/outils/outil-composee.js"></script>
+  <script src="js/outils/outil-etalonnage-solution.js?v=fonds-v2"></script>
+  <script src="js/navigation.js?v=fonds-v2"></script>
+  <script src="js/historique.js?v=fonds-v2"></script>
+  <script src="js/app.js?v=fonds-v2"></script>
+</body>
+</html>

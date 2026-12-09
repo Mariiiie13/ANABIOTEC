@@ -1,0 +1,310 @@
+// Rubriques de calcul du semestre 1 de physique-chimie.
+const RUBRIQUES = [
+  {
+    id: "mesure",
+    menu: "Mesure et qualité",
+    titre: "Erreurs de mesure, indicateurs qualité, incertitude de mesure",
+    pages: [PAGE_ERREURS, PAGE_QUALITE, PAGE_INCERTITUDE, PAGE_ETALONNAGE_SOLUTION],
+  },
+  {
+    id: "solutions",
+    menu: "Solutions",
+    titre: "Préparation de solutions",
+    pages: [PAGE_DISSOLUTION, PAGE_DILUTION],
+  },
+  {
+    id: "chromatographie",
+    menu: "Chromatographie",
+    titre: "Chromatographie",
+    pages: [PAGE_CHROMATOGRAMME, PAGE_QUANTITATIF],
+  },
+];
+
+const SEMESTRES = [1, 2, 3, 4];
+const MATIERES = [
+  { id: "physique-chimie", titre: "Physique-chimie", semestres: { 1: RUBRIQUES } },
+  { id: "biochimie", titre: "Biochimie", semestres: {} },
+  { id: "biologie", titre: "Biologie", semestres: {} },
+  { id: "microbiologie", titre: "Microbiologie", semestres: {} },
+];
+const COURS_PHYSIQUE_CHIMIE = [
+  { id: "preparation-de-solutions", titre: "Préparation de solutions", pages: [PAGE_DISSOLUTION, PAGE_DILUTION] },
+  { id: "chromatographie", titre: "Chromatographie", pages: [PAGE_CHROMATOGRAMME, PAGE_QUANTITATIF] },
+  {
+    id: "metrologie", titre: "Métrologie", sections: [
+      { id: "analyse", titre: "Analyse", pages: [PAGE_ETALONNAGE_SOLUTION] },
+      { id: "erreur-de-mesure", titre: "Erreur de mesure", pages: [PAGE_ERREURS] },
+      { id: "indicateurs-de-qualite", titre: "Indicateurs de qualité", pages: [PAGE_QUALITE] },
+      { id: "incertitude-de-mesure", titre: "Incertitude de mesure", pages: [PAGE_INCERTITUDE] },
+    ],
+  },
+];
+const CREDITS_FONDS = [
+  ["Physique-chimie", "Verrerie graduée d’Alessandri (1895)", "valeg96", "Graduated_chemical_glassware_(Alessandri_1895.1).png", "Domaine public"],
+  ["Biochimie", "Myoglobine", "AzaToth", "Myoglobin.png", "Domaine public"],
+  ["Biologie", "Épiderme végétal au microscope", "Moonchan93", "Plant_Epidermis_Microscopy.jpg", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/"],
+  ["Microbiologie", "Saccharomyces cerevisiae au microscope électronique", "Mogana Das Murtey et Patchamuthu Ramasamy", "Saccharomyces_cerevisiae_SEM.jpg", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0/"],
+];
+const PAGES = MATIERES.flatMap((matiere) => Object.values(matiere.semestres).flatMap(
+  (rubriques) => rubriques.flatMap((rubrique) => rubrique.pages),
+));
+
+// Les identifiants servent d'ancres et de cibles aux boutons : un doublon casserait la navigation.
+const IDENTIFIANTS = PAGES.flatMap((page) => [page.id, ...page.outils.map((outil) => outil.id)]);
+const DOUBLONS = IDENTIFIANTS.filter((id, index) => IDENTIFIANTS.indexOf(id) !== index);
+if (DOUBLONS.length > 0) throw new Error(`Identifiants en double dans le catalogue : ${DOUBLONS.join(", ")}`);
+
+const TYPES_OUTILS = {
+  formule: OutilFormule,
+  serie: OutilSerie,
+  ecarts: OutilEcarts,
+  aberrants: OutilAberrants,
+  etalonnage: OutilEtalonnage,
+  composee: OutilComposee,
+  etalonnageSolution: OutilEtalonnageSolution,
+};
+
+// Liste des pages d'une rubrique et de leurs calculs.
+function plan(rubrique, classe) {
+  const conteneur = creer("div", { classe });
+  for (const page of rubrique.pages) {
+    const colonne = creer("div", { classe: "plan-colonne" });
+    const titre = creer("a", { classe: "plan-page", texte: page.titre, attributs: { href: `#/${page.id}` } });
+    colonne.append(titre, listeCalculs(page));
+    conteneur.append(colonne);
+  }
+  return conteneur;
+}
+
+function onglets(rubrique) {
+  const nav = creer("nav", { classe: "onglets", attributs: { "aria-label": rubrique.titre } });
+  for (const page of rubrique.pages) {
+    nav.append(creer("a", { texte: page.titre, attributs: { href: `#/${page.id}`, "data-lien-page": page.id } }));
+  }
+  return nav;
+}
+
+function listeCalculs(page) {
+  const liste = creer("ul");
+  for (const definition of page.outils) {
+    const item = creer("li");
+    item.append(creer("a", { texte: definition.titre, attributs: { href: lienOutil(page, definition) } }));
+    liste.append(item);
+  }
+  return liste;
+}
+
+function construirePage(rubrique, page, matiere, semestre) {
+  const section = creer("section", { classe: "page", attributs: { "aria-labelledby": `titre-${page.id}`, "data-navigation": "calcul" } });
+  section.dataset.matiere = matiere.id;
+  const sommaire = creer("nav", { classe: "sommaire", attributs: { "aria-label": "Calculs de la rubrique" } });
+  sommaire.append(listeCalculs(page));
+  section.append(
+    creer("a", { classe: "retour-rubrique", texte: `${matiere.titre} · Semestre ${semestre}`, attributs: { href: `#/${matiere.id}/semestre-${semestre}` } }),
+    onglets(rubrique), creer("h1", { texte: page.titre, attributs: { id: `titre-${page.id}` } }), sommaire,
+  );
+  return section;
+}
+
+function construireCalcul(page, definition, sources, matiere) {
+  const outil = new TYPES_OUTILS[definition.type](definition, sources, page);
+  const retour = creer("a", { classe: "retour-rubrique", texte: page.titre, attributs: { href: `#/${page.id}` } });
+  outil.element.prepend(retour);
+  outil.element.dataset.navigation = "calcul";
+  outil.element.dataset.matiere = matiere.id;
+  return outil;
+}
+
+function liensMatieres() {
+  return MATIERES.map(({ id, titre }) => creer("a", {
+    texte: titre, attributs: { href: `#/${id}/semestre-1`, "data-lien-page": id },
+  }));
+}
+
+function construireAccueil() {
+  const section = creer("section", { classe: "accueil" });
+  const entete = creer("div", { classe: "entete-accueil entete-matieres" });
+  const navigation = creer("nav", { classe: "acces-accueil acces-matieres", attributs: { "aria-label": "Choisir une matière" } });
+  navigation.append(...liensMatieres());
+  entete.append(creer("h1", { texte: "BTSa ANABIOTEC" }), navigation);
+  section.append(entete);
+  return section;
+}
+
+function construireMatiere(matiere, semestre) {
+  const rubriques = matiere.semestres[semestre] ?? [];
+  const section = creer("section", { classe: "accueil" });
+  section.dataset.matiere = matiere.id;
+  if (rubriques.length) section.dataset.navigation = "calcul";
+  const entete = creer("div", { classe: "entete-accueil" });
+  const introduction = creer("div");
+  introduction.append(creer("h1", { texte: matiere.titre }));
+  const acces = creer("nav", { classe: "acces-accueil", attributs: { "aria-label": "Accès directs" } });
+  if (rubriques.length) {
+    introduction.append(document.getElementById("recherche-accueil-modele").content.cloneNode(true));
+    acces.append(creer("a", { classe: "acces-principal", texte: "Étalonner une solution", attributs: { href: lienOutil(PAGE_ETALONNAGE_SOLUTION, PAGE_ETALONNAGE_SOLUTION.outils[0]) } }));
+  }
+  acces.append(creer("a", { texte: "Toutes les matières", attributs: { href: "#/" } }));
+  entete.append(introduction, acces);
+  const semestres = creer("nav", { classe: "onglets onglets-semestres", attributs: { "aria-label": "Semestres" } });
+  for (const numero of SEMESTRES) {
+    const lien = creer("a", { texte: `Semestre ${numero}`, attributs: { href: `#/${matiere.id}/semestre-${numero}` } });
+    if (numero === semestre) lien.setAttribute("aria-current", "page");
+    semestres.append(lien);
+  }
+  section.append(entete, semestres);
+  if (!rubriques.length) section.append(creer("p", { texte: "Aucune fiche pour ce semestre." }));
+  for (const rubrique of rubriques) {
+    const catalogue = creer("section", { classe: "catalogue-accueil" });
+    catalogue.append(creer("h2", { classe: "plan-titre", texte: rubrique.menu }), plan(rubrique, "plan"));
+    section.append(catalogue);
+  }
+  return section;
+}
+
+function ongletsRessources(liste, actif, libelle, route) {
+  const nav = creer("nav", { classe: "onglets onglets-ressources", attributs: { "aria-label": libelle } });
+  for (const { id, titre } of liste) {
+    const lien = creer("a", { texte: titre, attributs: { href: route(id) } });
+    if (id === actif) lien.setAttribute("aria-current", "page");
+    nav.append(lien);
+  }
+  return nav;
+}
+
+function construireRessources(titre, route, matiere) {
+  const section = creer("section", { classe: "accueil ressources" });
+  section.dataset.matiere = matiere.id;
+  const entete = creer("div", { classe: "entete-accueil" });
+  entete.append(creer("h1", { texte: titre }));
+  section.append(entete, ongletsRessources(MATIERES, matiere.id, "Matières", (id) => `#/${route}/${id}`));
+  return section;
+}
+
+function construireCours(matiere, theme, chapitre) {
+  const section = construireRessources("Cours", "cours", matiere);
+  if (!theme) {
+    section.append(creer("p", { texte: "Aucun cours pour le moment." }));
+    return section;
+  }
+  section.append(ongletsRessources(COURS_PHYSIQUE_CHIMIE, theme.id, "Cours de physique-chimie", (id) => `#/cours/${id}`));
+  if (theme.sections) {
+    section.append(ongletsRessources(theme.sections, chapitre.id, "Sous-thèmes de métrologie", (id) => `#/cours/metrologie-${id}`));
+  }
+  const bloc = creer("section", { classe: "catalogue-accueil" });
+  bloc.append(creer("h2", { classe: "titre-semestre-cours", texte: "Semestre 1" }));
+  for (const page of chapitre.pages) {
+    const fiche = creer("details", { classe: "chapitre-cours" });
+    fiche.append(creer("summary", { texte: page.titre }));
+    const liste = creer("ul");
+    for (const definition of page.outils) {
+      const element = creer("li");
+      element.append(creer("a", { texte: definition.titre, attributs: { href: `${lienOutil(page, definition)}/formules` } }));
+      liste.append(element);
+    }
+    fiche.append(liste);
+    bloc.append(fiche);
+  }
+  section.append(bloc);
+  return section;
+}
+
+function construireTravauxPratiques(matiere) {
+  const section = construireRessources("Travaux pratiques", "travaux-pratiques", matiere);
+  section.append(creer("p", { texte: "Aucun travail pratique publié pour le moment." }));
+  return section;
+}
+
+function construireCreditsImages() {
+  const section = creer("section", { classe: "page" });
+  const liste = creer("ul");
+  for (const [matiere, titre, auteur, fichier, licence, adresseLicence] of CREDITS_FONDS) {
+    const item = creer("li");
+    const source = creer("a", { texte: titre, attributs: { href: `https://commons.wikimedia.org/wiki/File:${fichier}` } });
+    const droit = adresseLicence ? creer("a", { texte: licence, attributs: { href: adresseLicence } }) : licence;
+    item.append(`${matiere} · `, source, ` · ${auteur} · `, droit);
+    liste.append(item);
+  }
+  section.append(
+    creer("h1", { texte: "Crédits des images" }),
+    creer("p", { texte: "Images adaptées en tons beiges à partir de Wikimedia Commons. Les adaptations sont distribuées sous les licences indiquées." }),
+    liste,
+  );
+  return section;
+}
+
+function demarrer() {
+  const sources = new Sources();
+  const vues = new Map([["", construireAccueil()]]);
+  const calculs = new Map();
+  const historique = new HistoriqueCalculs(calculs);
+  vues.set("historique", historique.element);
+  vues.set("credits-images", construireCreditsImages());
+  const physique = MATIERES[0];
+  for (const theme of COURS_PHYSIQUE_CHIMIE) {
+    const chapitres = theme.sections ?? [theme];
+    for (const chapitre of chapitres) {
+      const id = theme.sections ? `${theme.id}-${chapitre.id}` : theme.id;
+      const vue = construireCours(physique, theme, chapitre);
+      vues.set(`cours/${id}`, vue);
+      if (theme.sections && chapitre === chapitres[0]) vues.set(`cours/${theme.id}`, vue);
+    }
+  }
+  const coursPhysique = vues.get(`cours/${COURS_PHYSIQUE_CHIMIE[0].id}`);
+  vues.set("cours", coursPhysique);
+  vues.set(`cours/${physique.id}`, coursPhysique);
+  for (const matiere of MATIERES) {
+    if (matiere !== physique) vues.set(`cours/${matiere.id}`, construireCours(matiere));
+    const travaux = construireTravauxPratiques(matiere);
+    vues.set(`travaux-pratiques/${matiere.id}`, travaux);
+    if (matiere === physique) vues.set("travaux-pratiques", travaux);
+    for (const semestre of SEMESTRES) {
+      const vue = construireMatiere(matiere, semestre);
+      vues.set(`${matiere.id}/semestre-${semestre}`, vue);
+      if (semestre === 1) vues.set(matiere.id, vue);
+      for (const rubrique of matiere.semestres[semestre] ?? []) {
+        for (const page of rubrique.pages) {
+          vues.set(page.id, construirePage(rubrique, page, matiere, semestre));
+          for (const definition of page.outils) {
+            const route = `${page.id}/${definition.id}`;
+            const outil = construireCalcul(page, definition, sources, matiere);
+            outil.enregistrer = () => historique.enregistrer(route);
+            calculs.set(route, outil);
+            historique.ajouterComparaison(route, outil);
+            vues.set(route, outil.element);
+          }
+        }
+      }
+    }
+  }
+  vues.set("calcul", vues.get("physique-chimie/semestre-1"));
+  document.querySelector("main").append(...new Set(vues.values()));
+
+  const menuMatieres = document.getElementById("menu-matieres");
+  menuMatieres.append(...liensMatieres());
+  new MenuDeroulant(document.getElementById("bouton-matieres"), menuMatieres);
+  const navigation = [
+    ["calcul", "Calcul"],
+    ["cours", "Cours"],
+    ["travaux-pratiques", "Travaux pratiques"],
+    ["historique", "Historique"],
+  ];
+  document.getElementById("menus").append(...navigation.map(([id, titre]) => creer("a", {
+    classe: "menu-bouton lien-entete", texte: titre, attributs: { href: `#/${id}`, "data-lien-page": id },
+  })));
+  new Recherche(document.getElementById("recherche"), document.getElementById("recherche-liste"), PAGES);
+  new Recherche(document.getElementById("recherche-accueil"), document.getElementById("recherche-accueil-liste"), PAGES);
+  document.querySelector(".evitement").addEventListener("click", (e) => {
+    e.preventDefault();
+    document.querySelector("main").focus();
+  });
+  const routeur = new Routeur(vues, (ancienneRoute, nouvelleRoute, panneau) => {
+    historique.enregistrer(ancienneRoute);
+    if (nouvelleRoute === "historique") historique.afficher();
+    if (panneau === "formules") calculs.get(nouvelleRoute)?.afficherPanneau(panneau);
+  });
+  window.addEventListener("pagehide", () => historique.enregistrer(routeur.route));
+  routeur.afficher();
+}
+
+demarrer();
