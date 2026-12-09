@@ -1653,3 +1653,28 @@ body[data-matiere]::before { content: none; }
 @media (max-width: 48rem) {
   body { background-attachment: scroll, fixed, scroll; }
 }
+
+/* Planches scientifiques detaillees, traitees en sepia. */
+body {
+  --illustration: url("https://upload.wikimedia.org/wikipedia/commons/a/a2/Graduated_chemical_glassware_%28Alessandri_1895.1%29.png");
+  background: var(--fond);
+  isolation: isolate;
+}
+body[data-matiere="biochimie"] { --illustration: url("https://upload.wikimedia.org/wikipedia/commons/7/71/Digestion_of_a_sample_%28Alessandri_1895.29%29.png"); }
+body[data-matiere="biologie"] { --illustration: url("https://upload.wikimedia.org/wikipedia/commons/1/13/DNA_Double_Helix_by_NHGRI.jpg"); }
+body[data-matiere="microbiologie"] { --illustration: url("https://upload.wikimedia.org/wikipedia/commons/a/ac/Vintage_microscope_illustration_%2846785848781%29.jpg"); }
+body::before, body[data-matiere]::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--illustration) center / cover no-repeat, var(--fond-matiere) center / cover no-repeat;
+  filter: grayscale(1) sepia(.65);
+  mix-blend-mode: multiply;
+  opacity: .46;
+}
+body[data-matiere] .entete-accueil { background: linear-gradient(110deg, rgb(250 245 238 / .9), rgb(250 245 238 / .52)); }
+@media (max-width: 48rem) {
+  body::before, body[data-matiere]::before { opacity: .38; background-position: center; }
+}
