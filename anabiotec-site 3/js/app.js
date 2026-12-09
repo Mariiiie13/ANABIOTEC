@@ -143,7 +143,6 @@ function construireMatiere(matiere, semestre) {
   const acces = creer("nav", { classe: "acces-accueil", attributs: { "aria-label": "Accès directs" } });
   if (rubriques.length) {
     introduction.append(document.getElementById("recherche-accueil-modele").content.cloneNode(true));
-    acces.append(creer("a", { classe: "acces-principal", texte: "Étalonner une solution", attributs: { href: lienOutil(PAGE_ETALONNAGE_SOLUTION, PAGE_ETALONNAGE_SOLUTION.outils[0]) } }));
   }
   acces.append(creer("a", { texte: "Toutes les matières", attributs: { href: "#/" } }));
   entete.append(introduction, acces);
