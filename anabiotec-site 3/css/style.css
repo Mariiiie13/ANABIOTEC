@@ -73,9 +73,8 @@ body[data-matiere]::before {
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background: var(--fond-matiere) right 3vw center / clamp(24rem, 55vw, 58rem) auto no-repeat;
-  opacity: 0.39;
-  mask-image: radial-gradient(ellipse 52% 55% at 75% 50%, #000 28%, transparent 100%);
+  background: var(--fond-matiere) center center / cover no-repeat;
+  opacity: 0.58;
 }
 
 h1,
@@ -1586,8 +1585,9 @@ main [hidden] {
 
 @media (max-width: 48rem) {
   body[data-matiere]::before {
-    background-position: right -7rem center;
-    opacity: 0.26;
+    background-position: center center;
+    background-size: cover;
+    opacity: 0.42;
   }
 }
 
