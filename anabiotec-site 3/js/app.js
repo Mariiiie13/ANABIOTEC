@@ -134,7 +134,7 @@ function construireAccueil() {
 
 function ongletsMatiere(matiere, actif, semestre) {
   return ongletsRessources([
-    { id: "calcul", titre: "Calcul" },
+    { id: "calcul", titre: "Calculs" },
     { id: "cours", titre: "Cours" },
     { id: "travaux-pratiques", titre: "Travaux pratiques" },
     { id: "historique", titre: "Historique" }
