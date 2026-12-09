@@ -26,6 +26,7 @@ const MATIERES = [
   { id: "biochimie", titre: "Biochimie", semestres: {} },
   { id: "biologie", titre: "Biologie", semestres: {} },
   { id: "microbiologie", titre: "Microbiologie", semestres: {} },
+  { id: "mathematiques", titre: "Mathématiques", semestres: {} },
 ];
 const COURS_PHYSIQUE_CHIMIE = [
   { id: "preparation-de-solutions", titre: "Préparation de solutions", pages: [PAGE_DISSOLUTION, PAGE_DILUTION] },
