@@ -245,18 +245,39 @@ function construireTravauxPratiques(matiere, semestre = 1) {
     return section;
   }
   const liste = creer("div", { classe: "liste-tp" });
+  liste.style.cssText = "display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:1rem";
+  const dialogue = document.createElement("dialog");
+  dialogue.style.cssText = "width:min(1100px,96vw);height:90vh;max-height:90vh;padding:1rem;border:1px solid #c9bba8;border-radius:16px;background:#faf7f0;color:#302b25";
+  const barre = document.createElement("div");
+  barre.style.cssText = "display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px";
+  const titreLecteur = document.createElement("strong");
+  titreLecteur.style.flex = "1";
+  const ouvrir = creer("a", { texte: "Plein écran / ouvrir le PDF", attributs: { target:"_blank", rel:"noopener" } });
+  const fermer = creer("button", { texte:"Fermer", attributs:{type:"button"} });
+  const lecteur = document.createElement("iframe");
+  lecteur.title = "Lecteur du compte rendu";
+  lecteur.style.cssText = "width:100%;height:calc(100% - 85px);border:0;background:white";
+  fermer.addEventListener("click", () => dialogue.close());
+  dialogue.addEventListener("close", () => lecteur.removeAttribute("src"));
+  barre.append(titreLecteur, ouvrir, fermer);
+  dialogue.append(barre, lecteur);
+  const icones = {1:"⚗️",2:"🧪",3:"📈",5:"🔬",6:"💧"};
   for (const [numero, titre, detail] of COMPTES_RENDUS_TP) {
-    const bloc = creer("article", { classe: "fiche-tp" });
     const url = "documents/tp-physique-chimie/tp" + numero + ".pdf";
-    const actions = creer("nav", { classe: "acces-accueil", attributs: { "aria-label": "Compte rendu TP" + numero } });
-    actions.append(
-      creer("a", { texte: "Consulter le compte rendu (PDF)", attributs: { href: url, target: "_blank", rel: "noopener" } }),
-      creer("a", { texte: "Télécharger le PDF", attributs: { href: url, download: "TP" + numero + "-physique-chimie.pdf" } })
-    );
-    bloc.append(creer("h2", { texte: "TP" + numero + " : " + titre }), creer("p", { texte: detail }), actions);
+    const bloc = creer("button", { classe:"fiche-tp", attributs:{type:"button", "aria-label":"Consulter TP"+numero+" : "+titre} });
+    bloc.style.cssText = "display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:180px;padding:20px;text-align:center;cursor:pointer;font:inherit;color:inherit";
+    const icone = creer("span", { texte:icones[numero], attributs:{"aria-hidden":"true"} });
+    icone.style.fontSize = "3rem";
+    bloc.append(icone, creer("strong",{texte:"TP"+numero}), creer("span",{texte:titre}), creer("small",{texte:detail}));
+    bloc.addEventListener("click", () => {
+      titreLecteur.textContent = "TP"+numero+" : "+titre;
+      ouvrir.href = url;
+      lecteur.src = url;
+      dialogue.showModal();
+    });
     liste.append(bloc);
   }
-  section.append(liste);
+  section.append(liste, dialogue);
   return section;
 }
 
