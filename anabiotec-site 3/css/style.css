@@ -47,35 +47,7 @@ body {
   line-height: 1.55;
 }
 
-body[data-matiere="physique-chimie"] {
-  --fond-matiere: url("../images/fonds/physique-chimie.webp");
-}
 
-body[data-matiere="biochimie"] {
-  --fond-matiere: url("../images/fonds/biochimie.webp");
-}
-
-body[data-matiere="biologie"] {
-  --fond-matiere: url("../images/fonds/biologie.webp");
-}
-
-body[data-matiere="microbiologie"] {
-  --fond-matiere: url("../images/fonds/microbiologie.webp");
-}
-
-body[data-matiere] {
-  isolation: isolate;
-}
-
-body[data-matiere]::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background: var(--fond-matiere) center center / cover no-repeat;
-  opacity: 0.58;
-}
 
 h1,
 h2,
@@ -1584,11 +1556,7 @@ main [hidden] {
 }
 
 @media (max-width: 48rem) {
-  body[data-matiere]::before {
-    background-position: center center;
-    background-size: cover;
-    opacity: 0.42;
-  }
+  
 }
 
 @media (max-width: 48rem) {
@@ -1643,38 +1611,16 @@ main [hidden] {
   }
 }
 
-/* Fonds scientifiques visibles sur toutes les pages. */
+
+/* Illustrations originales, fichiers locaux et palette beige neutre. */
 body {
   min-height: 100vh;
-  --fond-matiere: url("../images/fonds/physique-chimie.webp");
-  background: linear-gradient(rgb(243 235 223 / 0.18), rgb(243 235 223 / 0.18)), var(--fond-matiere) center / cover no-repeat fixed, var(--fond);
+  --fond-matiere: url("../images/fonds/physique-chimie-beige.webp");
+  background: linear-gradient(rgba(247,240,229,.48), rgba(247,240,229,.48)), var(--fond-matiere) center / cover no-repeat fixed, #f3ebdf;
 }
-body[data-matiere]::before { content: none; }
-@media (max-width: 48rem) {
-  body { background-attachment: scroll, fixed, scroll; }
-}
-
-/* Planches scientifiques detaillees, traitees en sepia. */
-body {
-  --illustration: url("https://upload.wikimedia.org/wikipedia/commons/a/a2/Graduated_chemical_glassware_%28Alessandri_1895.1%29.png");
-  background: var(--fond);
-  isolation: isolate;
-}
-body[data-matiere="biochimie"] { --illustration: url("https://upload.wikimedia.org/wikipedia/commons/7/71/Digestion_of_a_sample_%28Alessandri_1895.29%29.png"); }
-body[data-matiere="biologie"] { --illustration: url("https://upload.wikimedia.org/wikipedia/commons/1/13/DNA_Double_Helix_by_NHGRI.jpg"); }
-body[data-matiere="microbiologie"] { --illustration: url("https://upload.wikimedia.org/wikipedia/commons/a/ac/Vintage_microscope_illustration_%2846785848781%29.jpg"); }
-body::before, body[data-matiere]::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background: var(--illustration) center / cover no-repeat, var(--fond-matiere) center / cover no-repeat;
-  filter: grayscale(1) sepia(.65);
-  mix-blend-mode: multiply;
-  opacity: .46;
-}
-body[data-matiere] .entete-accueil { background: linear-gradient(110deg, rgb(250 245 238 / .9), rgb(250 245 238 / .52)); }
-@media (max-width: 48rem) {
-  body::before, body[data-matiere]::before { opacity: .38; background-position: center; }
-}
+body[data-matiere="physique-chimie"] { --fond-matiere: url("../images/fonds/physique-chimie-beige.webp"); }
+body[data-matiere="biochimie"] { --fond-matiere: url("../images/fonds/biochimie-beige.webp"); }
+body[data-matiere="biologie"] { --fond-matiere: url("../images/fonds/biologie-beige.webp"); }
+body[data-matiere="microbiologie"] { --fond-matiere: url("../images/fonds/microbiologie-beige.webp"); }
+body[data-matiere="mathematiques"] { --fond-matiere: url("../images/fonds/mathematiques-beige.webp"); }
+body[data-matiere] .entete-accueil { background: linear-gradient(110deg, rgba(250,245,238,.92), rgba(250,245,238,.72)); }
