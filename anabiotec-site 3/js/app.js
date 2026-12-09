@@ -136,10 +136,11 @@ function ongletsMatiere(matiere, actif, semestre) {
   return ongletsRessources([
     { id: "calcul", titre: "Calcul" },
     { id: "cours", titre: "Cours" },
-    { id: "travaux-pratiques", titre: "Travaux pratiques" }
+    { id: "travaux-pratiques", titre: "Travaux pratiques" },
+    { id: "historique", titre: "Historique" }
   ], actif, "Rubriques de la matière", (id) => id === "calcul"
     ? `#/${matiere.id}/semestre-${semestre}`
-    : `#/${id}/${matiere.id}-semestre-${semestre}`);
+    : id === "historique" ? "#/historique" : `#/${id}/${matiere.id}-semestre-${semestre}`);
 }
 
 function semestresMatiere(matiere, actif, semestre) {
