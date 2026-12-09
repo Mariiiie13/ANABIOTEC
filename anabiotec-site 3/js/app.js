@@ -230,9 +230,33 @@ function construireCours(matiere, theme, chapitre, semestre = 1) {
   return section;
 }
 
+const COMPTES_RENDUS_TP = [
+  [1, "Spectrométrie d'absorption atomique (SAA)", "Dosage du sodium, du potassium et du magnésium d'un lait"],
+  [2, "Titrages automatisés : pH-métrie et conductimétrie", "Dosage de l'acide citrique dans un citron et d'acide acétique dans un vinaigre"],
+  [3, "Chromatographie liquide haute performance (CLHP)", "Dosage de caféine dans un cola"],
+  [5, "Chromatographie ionique", "Dosage d'acide phosphorique dans un cola"],
+  [6, "Spectrométrie UV", "Extraction liquide-liquide de la caféine et étalonnage de micropipette"],
+];
+
 function construireTravauxPratiques(matiere, semestre = 1) {
   const section = construireRessources("Travaux pratiques", "travaux-pratiques", matiere, semestre);
-  section.append(creer("p", { texte: "Aucun travail pratique publié pour le moment." }));
+  if (matiere.id !== "physique-chimie" || semestre !== 1) {
+    section.append(creer("p", { texte: "Aucun travail pratique publié pour le moment." }));
+    return section;
+  }
+  const liste = creer("div", { classe: "liste-tp" });
+  for (const [numero, titre, detail] of COMPTES_RENDUS_TP) {
+    const bloc = creer("article", { classe: "fiche-tp" });
+    const url = "documents/tp-physique-chimie/tp" + numero + ".pdf";
+    const actions = creer("nav", { classe: "acces-accueil", attributs: { "aria-label": "Compte rendu TP" + numero } });
+    actions.append(
+      creer("a", { texte: "Consulter le compte rendu (PDF)", attributs: { href: url, target: "_blank", rel: "noopener" } }),
+      creer("a", { texte: "Télécharger le PDF", attributs: { href: url, download: "TP" + numero + "-physique-chimie.pdf" } })
+    );
+    bloc.append(creer("h2", { texte: "TP" + numero + " : " + titre }), creer("p", { texte: detail }), actions);
+    liste.append(bloc);
+  }
+  section.append(liste);
   return section;
 }
 
