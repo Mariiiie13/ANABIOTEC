@@ -1642,3 +1642,14 @@ main [hidden] {
     padding-inline: 0.35rem;
   }
 }
+
+/* Fonds scientifiques visibles sur toutes les pages. */
+body {
+  min-height: 100vh;
+  --fond-matiere: url("../images/fonds/physique-chimie.webp");
+  background: linear-gradient(rgb(243 235 223 / 0.18), rgb(243 235 223 / 0.18)), var(--fond-matiere) center / cover no-repeat fixed, var(--fond);
+}
+body[data-matiere]::before { content: none; }
+@media (max-width: 48rem) {
+  body { background-attachment: scroll, fixed, scroll; }
+}
