@@ -1613,17 +1613,11 @@ main [hidden] {
 
 
 /* Illustrations originales, fichiers locaux et palette beige neutre. */
-body {
-  min-height: 100vh;
-  --fond-matiere: url("../images/fonds/fonds-anabiotec-beige/physique-chimie-beige.webp");
-  background: linear-gradient(rgba(247,240,229,.48), rgba(247,240,229,.48)), var(--fond-matiere) center / cover no-repeat fixed, #f3ebdf;
-}
-body[data-matiere="physique-chimie"] { --fond-matiere: url("../images/fonds/fonds-anabiotec-beige/physique-chimie-beige.webp"); }
-body[data-matiere="biochimie"] { --fond-matiere: url("../images/fonds/fonds-anabiotec-beige/biochimie-beige.webp"); }
-body[data-matiere="biologie"] { --fond-matiere: url("../images/fonds/fonds-anabiotec-beige/biologie-beige.webp"); }
-body[data-matiere="microbiologie"] { --fond-matiere: url("../images/fonds/fonds-anabiotec-beige/microbiologie-beige.webp"); }
-body[data-matiere="mathematiques"] { --fond-matiere: url("../images/fonds/fonds-anabiotec-beige/mathematiques-beige.webp"); }
+body { min-height: 100vh; background: var(--fond); }
+body[data-matiere="physique-chimie"] { background: linear-gradient(rgba(247,240,229,.48), rgba(247,240,229,.48)), url("../images/fonds/fonds-anabiotec-beige/physique-chimie-beige.webp") center / cover no-repeat fixed, var(--fond); }
+body[data-matiere="biochimie"] { background: linear-gradient(rgba(247,240,229,.48), rgba(247,240,229,.48)), url("../images/fonds/fonds-anabiotec-beige/biochimie-beige.webp") center / cover no-repeat fixed, var(--fond); }
+body[data-matiere="biologie"] { background: linear-gradient(rgba(247,240,229,.48), rgba(247,240,229,.48)), url("../images/fonds/fonds-anabiotec-beige/biologie-beige.webp") center / cover no-repeat fixed, var(--fond); }
+body[data-matiere="microbiologie"] { background: linear-gradient(rgba(247,240,229,.48), rgba(247,240,229,.48)), url("../images/fonds/fonds-anabiotec-beige/microbiologie-beige.webp") center / cover no-repeat fixed, var(--fond); }
+body[data-matiere="mathematiques"] { background: linear-gradient(rgba(247,240,229,.48), rgba(247,240,229,.48)), url("../images/fonds/fonds-anabiotec-beige/mathematiques-beige.webp") center / cover no-repeat fixed, var(--fond); }
 body[data-matiere] .entete-accueil { background: linear-gradient(110deg, rgba(250,245,238,.92), rgba(250,245,238,.72)); }
-
-/* Accueil general : beige uni, sans illustration. */
-body:not([data-matiere]) { background: var(--fond); }
+body:not([data-matiere]), body:has(main > .accueil:not([hidden]) > .entete-matieres) { background: var(--fond) !important; }
